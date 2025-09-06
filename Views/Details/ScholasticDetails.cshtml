@@ -1,0 +1,65 @@
+﻿@model WebActivity1.Models.DetailsList;
+@{
+	ViewData["Title"] = "Scholastic Details";
+
+
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<a asp-action="index">Personal Details</a>
+
+@{
+	if(Model?.ScholasticDetails != null && Model.ScholasticDetails.Any())
+	{
+		<table class="table">
+			<thead>
+				<tr>
+					<th>
+						@Html.DisplayNameFor(model => model.ScholasticDetails[0].FirstName)
+					</th>
+					<th>
+						@Html.DisplayNameFor(model => model.ScholasticDetails[0].Primary)
+					</th>
+					<th>
+						@Html.DisplayNameFor(model => model.ScholasticDetails[0].Secondary)
+					</th>
+
+					<th>
+						@Html.DisplayNameFor(model => model.ScholasticDetails[0].Tertiary)
+
+					</th>
+				</tr>
+			</thead>
+			<tbody>
+				@foreach(var item in Model.ScholasticDetails!)
+				{
+				
+				<tr>
+					<td>
+						@Html.DisplayFor(modelItem => item.FirstName)
+					</td>
+					<td>
+						@Html.DisplayFor(modelItem => item.Primary)
+					</td>
+
+					<td>
+						@Html.DisplayFor(modelItem => item.Secondary))
+					</td>
+
+					<td> 
+						@Html.DisplayFor(modelItem => item.Tertiary))
+					</td>
+				</tr>
+				}
+				
+			</tbody>
+		</table>
+		
+
+
+		
+	}
+
+
+}
